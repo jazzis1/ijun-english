@@ -107,6 +107,10 @@ body.speaking .mori .msmile{animation:mtalk .32s steps(2) infinite reverse}
 table{border-collapse:collapse;width:100%;font-size:17px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input,select{font:inherit;font-size:20px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.back{margin:4px 0 0;font-size:20px;padding:10px 20px}
+.heard{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:92%;background:#fffe;border-radius:18px;padding:6px 18px;font-family:Fredoka;font-size:26px;color:#17324d;box-shadow:0 4px 0 #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heard:empty{display:none}
+.heard.ok{background:#d9ffd9}.heard.no{background:#fff1d6}
 .title{color:#fff;font-size:clamp(30px,5vw,44px);margin:6px 0 14px;text-shadow:0 2px 0 #0003}
 #dlg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:20px;z-index:9}
 #dlg[hidden]{display:none}
@@ -123,7 +127,7 @@ input,select{font:inherit;font-size:20px;padding:8px 12px;border-radius:14px;bor
 </head>
 <body>
 <header id="bar">
-  <button class="logo" id="homeBtn">이준이의 영어 모험</button>
+  <button class="logo" id="homeBtn">🏠 이준이의 영어 모험</button>
   <span id="stars">별 0개</span>
   <nav><button id="dexBtn">몬스터 도감</button><button id="parBtn">부모님</button></nav>
 </header>
@@ -708,8 +712,9 @@ function stopListen() {
 function speak(c, x, first) {
   const target = x.en;
   let tries = 0;
-  scene(`<div class="pop"><div class="pic">${picHTML(x)}</div><p class="word">${esc(target)}</p></div>`);
+  scene(`<div class="pop"><div class="pic">${picHTML(x)}</div><p class="word">${esc(target)}</p></div><p class="heard" id="heard"></p>`);
   say([first ? (D ? V.sayMic : V.sayLoud) : V.sayAgain, ['en', target]]);
+  const sub = (t, cls = '') => { const e = $('#heard'); if (e) { e.textContent = t; e.className = 'heard ' + cls; } };
   const success = async (soft) => {
     stopListen();
     $('#act').querySelectorAll('button').forEach(z => z.disabled = true);
@@ -735,17 +740,22 @@ function speak(c, x, first) {
       if (e && e.code === 'not_granted') { D = null; speak(c, x, first); }
       else fb('마이크를 다시 눌러 줘.');
     });
-    let heard = '';
-    listen.partial = ({text}) => { fb('“' + text + '”'); };
-    listen.final = ({text}) => { heard += ' ' + text; if (heardOK(target, heard)) success(false); };
+    // 휴대폰은 '확정된 결과' 없이 끝나는 일이 많아서, 중간에 들린 말(partial)도 모아서 판정한다
+    let heard = '', last = '', done = false;
+    sub('🎤 …');
+    const check = t => { if (!done && heardOK(target, t)) { done = true; sub('“' + t.trim() + '”', 'ok'); success(false); return true; } return false; };
+    listen.partial = ({text}) => { last = text; sub('“' + text + '”'); fb('듣고 있어…'); check(heard + ' ' + text); };
+    listen.final = ({text}) => { heard += ' ' + text; last = ''; sub('“' + text.split(' ').slice(0, 8).join(' ') + '”'); check(heard); };
     listen.state = ({state}) => {
       if (state !== 'idle') return;
       listen.on = false; const m = $('#mic'); if (m) m.classList.remove('on');
-      if (!listen.final) return;
-      if (heardOK(target, heard)) return;
+      if (!listen.final || done) return;
+      const all = (heard + ' ' + last).trim();
+      if (check(all)) return;
       tries++;
-      if (tries >= 2) { helped(x); return success(heard.trim().length > 0); }
-      fb(heard.trim() ? '거의 다 왔어!' : '소리가 잘 안 들렸어.');
+      sub(all ? '“' + all + '”' : '(소리가 안 들렸어)', 'no');
+      if (tries >= 2) { helped(x); done = true; return success(all.length > 0); }
+      fb(all ? '거의 다 왔어!' : '소리가 잘 안 들렸어. 마이크를 누르고 크게 말해 봐!');
       say([V.retry, ['en', target]]);
     };
     listen.t = setTimeout(() => { if (listen.on) D.stop().catch(() => {}); }, 7000);
@@ -820,9 +830,10 @@ async function finish(c) {
 function showDex() {
   shut(); stopListen(); screen = 'dex';
   const got = CH.filter(c => S.mons[c.id]).length;
-  app.innerHTML = `<h1 class="title">이준이의 몬스터 도감 · ${got} / ${CH.length}</h1><div class="grid">` +
+  app.innerHTML = `<button class="go back" id="back">← 지도로 돌아가기</button><h1 class="title">이준이의 몬스터 도감 · ${got} / ${CH.length}</h1><div class="grid">` +
     CH.map((c, i) => { const st = S.mons[c.id] || 0;
-      return `<div class="card">${st ? monSVG(i, st) : `<div style="opacity:.35">${eggSVG('#999')}</div>`}<p>${st ? esc(MON[i][st > 1 ? 1 : 0]) : '???'}</p><p style="font-size:15px;color:var(--acc)">${st === 2 ? '진화 완료!' : st ? '복습하면 진화' : esc(c.t)}</p></div>`; }).join('') + '</div>';
+      return `<div class="card">${st ? monSVG(i, st) : `<div style="opacity:.35">${eggSVG('#999')}</div>`}<p>${st ? esc(MON[i][st > 1 ? 1 : 0]) : '???'}</p><p style="font-size:15px;color:var(--acc)">${st === 2 ? '진화 완료!' : st ? '복습하면 진화' : esc(c.t)}</p></div>`; }).join('') + '</div><button class="go back" id="back2" style="margin:18px auto 0;display:block">← 지도로 돌아가기</button>';
+  $('#back').onclick = $('#back2').onclick = showMap;
 }
 
 /* ---------- 부모님 ---------- */
@@ -842,7 +853,7 @@ function showParent() {
   const top = Object.entries(S.help).sort((x, y) => y[1] - x[1]).slice(0, 8);
   const last = S.log[0] && CH.find(c => c.id === S.log[0].id);
   const hasKo = !!bestVoice('ko');
-  app.innerHTML = `<h1 class="title">부모님 기록</h1>
+  app.innerHTML = `<button class="go back" id="back">← 지도로 돌아가기</button><h1 class="title">부모님 기록</h1>
   <div class="sheet"><h2>지금 이준이는</h2><p>레벨 ${S.level ?? '-'} · ${S.level ? LV[S.level - 1] : '아직 진단 전'} — 몬스터 ${CH.filter(c => S.mons[c.id]).length}마리, 모험 ${S.log.length}번 완료</p>
    ${last ? `<p><b style="color:var(--acc)">오늘의 생활 영어</b> — ${esc(last.tip)}</p>` : ''}</div>
   <div class="sheet"><h2>선생님 목소리</h2>
@@ -862,6 +873,7 @@ function showParent() {
   $('#vTry').onclick = () => say(SAMPLE, false);
   $('#lvSel').onchange = e => { S.level = +e.target.value; save(); };
   $('#redo').onclick = startPlacement;
+  $('#back').onclick = showMap;
   $('#reset').onclick = () => {
     dialog(`<h2>정말 지울까요?</h2><p>몬스터와 별, 기록이 모두 사라져요.</p><div class="row" style="justify-content:center"><button id="yes" class="go">지우기</button><button id="no">취소</button></div>`);
     $('#yes').onclick = () => { const v = S.voice, k = S.koVoice; S = blank(); S.voice = v; S.koVoice = k; save(); closeDlg(); showWelcome(); };
@@ -896,7 +908,7 @@ function webDictation() {
         r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 3;
         r.onstart = () => { h.state && h.state({state: 'listening'}); res(); };
         r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i];
-          if (x.isFinal) h.final && h.final({text: [...x].map(a => a.transcript).join(' ')}); else h.partial && h.partial({text: x[0].transcript}); } };
+          if (x.isFinal) h.final && h.final({text: [...x].map(a => a.transcript).join(' ')}); else h.partial && h.partial({text: [...x].map(a => a.transcript).join(' ')}); } };
         r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') rej({code: 'not_granted'}); };
         r.onend = () => h.state && h.state({state: 'idle'});
         try { r.start(); } catch (err) { rej(err); }
