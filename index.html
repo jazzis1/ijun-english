@@ -270,10 +270,28 @@ function shut() {
   try { T && T.stop(); } catch {}
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
 }
+// 휴대폰(특히 아이폰)은 처음 손가락으로 누를 때 소리를 깨워 둔 같은 재생기만 계속 쓸 수 있다
+const AUD = new Audio(); AUD.preload = 'auto';
+let audioOn = false;
+const wakeAudio = () => {
+  if (audioOn) return; audioOn = true;
+  try { AUD.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; AUD.play().catch(() => {}); } catch {}
+  try { if (window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {}
+};
+addEventListener('pointerdown', wakeAudio, true); addEventListener('touchend', wakeAudio, true); addEventListener('click', wakeAudio, true);
+// 소리가 막히거나 끝났다는 신호가 안 와도 화면이 멈추지 않게, 말 길이만큼만 기다린다
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), sleep(ms)]);
+const lineMs = lines => lines.reduce((n, [l, t]) => n + 1200 + t.length * (l === 'en' ? 70 : 140), 0);
 async function playClip(id, tok) {
   const url = await clipURL(id);
   if (tok !== sayTok) return;
-  return new Promise((res, rej) => { const a = new Audio(url); player = a; a.onended = res; a.onerror = rej; a.onpause = res; a.play().catch(rej); });
+  return new Promise((res, rej) => {
+    const a = AUD; player = a;
+    a.onended = res; a.onerror = rej; a.onpause = res;
+    a.src = url; a.play().catch(rej);
+    setTimeout(() => { if (a.src === url && a.paused && !a.currentTime) rej(new Error('silent')); }, 3000);
+  });
 }
 function devSay(lines) {
   return new Promise(res => {
@@ -286,6 +304,8 @@ function devSay(lines) {
       if (i === lines.length - 1) { u.onend = res; u.onerror = res; }
       speechSynthesis.speak(u);
     });
+    // 끝났다는 신호를 안 주는 휴대폰도 있어서, 말하기가 멈췄는지 직접 살핀다
+    setTimeout(() => { const chk = setInterval(() => { if (!speechSynthesis.speaking && !speechSynthesis.pending) { clearInterval(chk); res(); } }, 400); setTimeout(() => clearInterval(chk), 60000); }, 1200);
   });
 }
 const engine = ([l]) => l === 'ko' && S.koVoice !== 'claude' && bestVoice('ko') ? 'dev' : T ? 'claude' : 'dev';
@@ -298,19 +318,21 @@ async function say(lines, show = true) {
   while (i < lines.length && tok === sayTok) {
     const ln = lines[i];
     if (CLIPS.has(clipId(ln))) {
-      try { preload(); await playClip(clipId(ln), tok); } catch { if (tok === sayTok) await devSay([ln]); }
+      preload();
+      const r = await within(playClip(clipId(ln), tok).then(() => 'ok', () => 'err'), lineMs([ln]) + 1500);
+      if (r === 'err' && tok === sayTok) await within(devSay([ln]), lineMs([ln]));
       i++; continue;
     }
     const e = engine(ln), run = [];
     while (i < lines.length && !CLIPS.has(clipId(lines[i])) && engine(lines[i]) === e) run.push(lines[i++]);
     if (e === 'claude') {
-      try { await T.speak(run.map(([l, t]) => ({text: t, language: l === 'en' ? 'en' : 'ko', voice: S.voice || 'buttery', rate: l === 'en' ? 0.95 : 1}))); }
+      try { await within(T.speak(run.map(([l, t]) => ({text: t, language: l === 'en' ? 'en' : 'ko', voice: S.voice || 'buttery', rate: l === 'en' ? 0.95 : 1}))), lineMs(run) + 8000); }
       catch (err) {
         if (tok !== sayTok) return;
         if (err && err.code === 'not_granted') T = null;
-        await devSay(run);
+        await within(devSay(run), lineMs(run));
       }
-    } else await devSay(run);
+    } else await within(devSay(run), lineMs(run));
   }
 }
 
