@@ -61,6 +61,28 @@ background:radial-gradient(ellipse at 20% 118%,var(--grass) 0 42%,transparent 43
 .mic.on{animation:pulse 1s infinite}
 .prog{height:14px;background:#fff6;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
 .prog i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .4s}
+.mori .mbody{animation:mbreath 3.2s ease-in-out infinite;transform-origin:40px 76px}
+@keyframes mbreath{50%{transform:translateY(-1.5px) scale(1.015)}}
+.mori .meyes{transform-origin:40px 41px;transition:transform .07s}
+.mori.blink .meyes{transform:scaleY(.12)}
+.mori .meyes.look{transition:transform .5s}
+.mori .mopen{opacity:0}
+body.speaking .mori .mopen{animation:mtalk .32s steps(2) infinite}
+body.speaking .mori .msmile{animation:mtalk .32s steps(2) infinite reverse}
+@keyframes mtalk{0%{opacity:1}100%{opacity:0}}
+.scene.tall{min-height:min(68vh,620px)}
+.throw{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.throw .tgt{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none}
+.throw .tgt svg{width:100%;height:100%}
+.throw .ball{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none;filter:drop-shadow(0 6px 4px #0003)}
+.throw .ring{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border:5px dashed #fff8;border-radius:50%;pointer-events:none;animation:spin 6s linear infinite}
+.throw .hint{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-size:20px;background:#fffc;border-radius:99px;padding:4px 16px;white-space:nowrap;pointer-events:none}
+.throw .bull{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #ff5a5a;border-radius:50%;pointer-events:none;opacity:.8}
+.throw .fx{position:absolute;font-size:34px;pointer-events:none;animation:fx .9s ease-out forwards}
+@keyframes fx{to{transform:translateY(-60px) scale(1.4);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+.throw .ball.shake{animation:shake .45s ease-in-out 3}
 .berry{position:absolute;width:110px;height:110px;padding:0;background:none;box-shadow:none;transition:left .5s,top .5s}
 .berry svg{width:100%;height:100%}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:30px;padding:20px;margin-bottom:18px}
@@ -211,10 +233,10 @@ function eggSVG(c) {
   return `<svg viewBox="0 0 120 120" role="img" aria-label="몬스터 알"><ellipse cx="60" cy="66" rx="36" ry="46" fill="#fffaf0" stroke="#0002" stroke-width="2"/>
    <circle cx="46" cy="50" r="9" fill="${c}"/><circle cx="74" cy="76" r="12" fill="${c}"/><circle cx="52" cy="92" r="6" fill="${c}"/><circle cx="76" cy="40" r="5" fill="${c}"/></svg>`;
 }
-const MORI = `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="32" fill="#22b3a6"/><path d="M14 24L20 4 30 18Z M66 24L60 4 50 18Z" fill="#22b3a6"/>
- <circle cx="29" cy="40" r="11" fill="#fff" stroke="#17324d" stroke-width="3"/><circle cx="51" cy="40" r="11" fill="#fff" stroke="#17324d" stroke-width="3"/><path d="M40 40h0" stroke="#17324d" stroke-width="3"/>
- <path d="M38 40h4" stroke="#17324d" stroke-width="3"/><circle cx="30" cy="41" r="4" fill="#17324d"/><circle cx="50" cy="41" r="4" fill="#17324d"/>
- <path d="M32 58Q40 64 48 58" stroke="#17324d" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="70" rx="14" ry="5" fill="#fff" opacity=".5"/></svg>`;
+const MORI = `<svg class="mori" viewBox="0 0 80 80" aria-hidden="true"><g class="mbody"><circle cx="40" cy="44" r="32" fill="#22b3a6"/><path d="M14 24L20 4 30 18Z M66 24L60 4 50 18Z" fill="#22b3a6"/>
+ <circle cx="29" cy="40" r="11" fill="#fff" stroke="#17324d" stroke-width="3"/><circle cx="51" cy="40" r="11" fill="#fff" stroke="#17324d" stroke-width="3"/>
+ <path d="M38 40h4" stroke="#17324d" stroke-width="3"/><g class="meyes"><circle cx="30" cy="41" r="4" fill="#17324d"/><circle cx="50" cy="41" r="4" fill="#17324d"/></g>
+ <path class="msmile" d="M32 58Q40 64 48 58" stroke="#17324d" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse class="mopen" cx="40" cy="60" rx="5" ry="4" fill="#17324d"/><ellipse cx="40" cy="70" rx="14" ry="5" fill="#fff" opacity=".5"/></g></svg>`;
 const STAR = `<svg viewBox="0 0 100 100"><path d="M50 6l13 28 30 3-23 20 7 30-27-16-27 16 7-30-23-20 30-3Z" fill="#ffcf33" stroke="#d48a00" stroke-width="4"/><circle cx="40" cy="46" r="4" fill="#5a3b00"/><circle cx="60" cy="46" r="4" fill="#5a3b00"/><path d="M42 58q8 6 16 0" stroke="#5a3b00" stroke-width="4" fill="none"/></svg>`;
 const MIC = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const picHTML = x => x.c ? `<span class="sw" style="background:${x.c}"></span>` : esc(x.pic).replace('\n', '<br>');
@@ -310,10 +332,14 @@ function devSay(lines) {
 }
 const engine = ([l]) => l === 'ko' && S.koVoice !== 'claude' && bestVoice('ko') ? 'dev' : T ? 'claude' : 'dev';
 async function say(lines, show = true) {
+  try { return await sayInner(lines, show); } finally { if (sayTok === sayMark) document.body.classList.remove('speaking'); }
+}
+let sayMark = -1;
+async function sayInner(lines, show) {
   spoken = lines;
   if (show) { const p = $('#talkText'); if (p) p.innerHTML = lines.map(([l, t]) => l === 'en' ? `<b>${esc(t)}</b>` : esc(t)).join(' '); }
   shut();
-  const tok = sayTok;
+  const tok = sayTok; sayMark = tok; document.body.classList.add('speaking');
   let i = 0;
   while (i < lines.length && tok === sayTok) {
     const ln = lines[i];
@@ -357,6 +383,11 @@ const V = {
   again5: ['ko', '음~ 다시 생각해 보자!'],
   break1: ['ko', '쉬는 시간이다! 통통 튀는 별 열매를, 세 번 잡아 봐!'],
   break2: ['ko', '와, 다 잡았다! 이제 다시 공부하러 가자!'],
+  throw1: ['ko', '쉬는 시간이다! 공을 손가락으로 쭉 밀어서 던져 봐! 별 열매 한가운데를 맞혀야 잡을 수 있어!'],
+  missSide: ['ko', '아깝다! 가운데로 던져 봐!'],
+  missShort: ['ko', '조금 더 세게 던져 볼까?'],
+  gotIt: ['ko', '잡았다!'],
+  rest: ['ko', '별 열매가 잠깐 쉬고 있어. 지금이야!'],
   sayMic: ['ko', '이번엔 이준이 차례! 빨간 버튼을 누르고, 따라 말해 봐!'],
   sayLoud: ['ko', '이번엔 이준이 차례! 큰 소리로 따라 말해 봐!'],
   sayAgain: ['ko', '따라 말해 봐!'],
@@ -394,7 +425,7 @@ const E = {
 function allLines() {
   const out = [], add = ln => out.push(ln);
   V.hello.forEach(add);
-  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.sayMic, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
+  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
   [1, 2, 3, 4, 5].forEach(l => V.placed(l).forEach(add));
   [2, 3, 4, 5].forEach(l => add(V.levelUp(l)));
   [1, 2, 3].forEach(n => add(V.done(n)));
@@ -587,24 +618,89 @@ function choose(c, x, first) {
     }
   });
 }
+const BALL = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#3fa9f5" stroke="#17324d" stroke-width="5"/><path d="M8 54a42 42 0 0 0 84 0Z" fill="#ffd84a" stroke="#17324d" stroke-width="5"/><path d="M50 28l6 12 13 1-10 9 3 13-12-7-12 7 3-13-10-9 13-1Z" fill="#fff" stroke="#17324d" stroke-width="3"/><circle cx="34" cy="30" r="7" fill="#fff8"/></svg>`;
+// 쉬는 시간 놀이: 공을 손가락으로 튕겨 던져서, 움직이는 별 열매의 한가운데를 맞혀 잡는다
 function game() {
-  let n = 0;
-  scene(`<button class="berry" id="berry" aria-label="별 열매">${STAR}</button><p class="word" style="position:absolute;top:12px;left:50%;transform:translateX(-50%);font-family:Jua;font-size:28px" id="cnt">0 / 3</p>`);
-  say([V.break1]);
+  let n = 0, misses = 0, raf = 0, alive = true;
+  scene(`<div class="throw" id="tw"><p class="word" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:Jua;font-size:28px;margin:0" id="cnt">0 / 3</p>
+    <div class="ring" id="ring"></div><div class="tgt" id="tgt">${STAR}</div><div class="bull" id="bull"></div><div class="ball" id="ball">${BALL}</div><p class="hint" id="hint">공을 위로 쭉 밀어서 던져요! 👆</p></div>`);
   act('');
-  const b = $('#berry');
-  const move = () => { b.style.left = (5 + Math.random() * 65) + '%'; b.style.top = (18 + Math.random() * 55) + '%'; };
-  move();
-  const t = setInterval(move, 1100);
-  L.timer = t;
-  b.onclick = () => {
-    n++; $('#cnt').textContent = n + ' / 3'; move();
-    say([['en', E.count[n - 1]]], false);
-    if (n >= 3) { clearInterval(t); b.disabled = true; setTimeout(async () => { await say([V.break2]); next(); }, 500); }
+  $('#scene').classList.add('tall');
+  say([V.throw1]);
+  const tw = $('#tw'), tg = $('#tgt'), ring = $('#ring'), bull = $('#bull'), ball = $('#ball');
+  let W = tw.clientWidth, H = tw.clientHeight;
+  const visH = () => Math.max(260, Math.min(H, innerHeight - tw.getBoundingClientRect().top));
+  const home = () => ({x: W / 2, y: visH() - 80});
+  let bx = home().x, by = home().y, vx = 0, vy = 0, flying = false, drag = null, trail = [], t0 = performance.now(), phase = 0, busy = false;
+  const tgtY = () => Math.max(110, visH() * 0.3);
+  let tx = W / 2;
+  const place = (el, x, y, sc = 1) => { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.transform = sc === 1 ? '' : `scale(${sc})`; };
+  const speed = () => misses >= 5 ? 0 : 0.5 + n * 0.25; // 여러 번 놓치면 잠깐 멈춰서 기다려 준다
+  const fx = (t, x, y) => { const e = document.createElement('div'); e.className = 'fx'; e.textContent = t; e.style.left = (x - 20) + 'px'; e.style.top = (y - 30) + 'px'; tw.appendChild(e); setTimeout(() => e.remove(), 900); };
+  const reset = () => { const h = home(); bx = h.x; by = h.y; vx = vy = 0; flying = false; ball.classList.remove('shake'); ball.style.opacity = 1; place(ball, bx, by); };
+  const tick = now => {
+    if (!alive || !document.body.contains(tw)) return;
+    W = tw.clientWidth; H = tw.clientHeight;
+    const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    if (!busy) { phase += dt * speed(); tx = W / 2 + Math.sin(phase * 2) * (W / 2 - 70); }
+    const ty = tgtY() + (busy ? 0 : Math.sin(phase * 5) * 8);
+    place(tg, tx, ty); place(ring, tx, ty); place(bull, tx, ty);
+    if (flying) {
+      bx += vx * dt; by += vy * dt;
+      vy += 160 * dt;                                     // 던진 방향 그대로 날아가고, 아주 살짝만 아래로 처진다
+      const h = home(), prog = Math.min(1, Math.max(0, (h.y - by) / (h.y - ty)));
+      place(ball, bx, by, 1 - prog * 0.45);
+      if (by <= ty) {                                       // 별 열매 높이에 닿았을 때 판정
+        const off = Math.abs(bx - tx), hit = off < (misses >= 5 ? 46 : 30);
+        flying = false;
+        if (hit) caught(); else if (off < 60) { miss('near'); } else miss('side');
+      } else if (vy > 0 && by > h.y - 40) { flying = false; miss('short'); }
+      else if (bx < -60 || bx > W + 60) { flying = false; miss('side'); }
+    } else if (!drag && !busy) place(ball, bx, by);
+    raf = requestAnimationFrame(tick);
   };
+  const miss = kind => {
+    misses++;
+    fx(kind === 'short' ? '💨' : '💫', bx, by);
+    say([kind === 'short' ? V.missShort : misses === 5 ? V.rest : V.missSide], false);
+    ball.style.opacity = 0.4; setTimeout(reset, 600);
+  };
+  const caught = () => {
+    busy = true; n++;
+    place(ball, tx, tgtY(), 0.6); tg.style.transition = 'transform .35s'; tg.style.transform = 'scale(0)';
+    ball.classList.add('shake'); fx('✨', tx, tgtY());
+    say([V.gotIt, ['en', E.count[n - 1]]], false);
+    $('#cnt').textContent = n + ' / 3';
+    setTimeout(() => {
+      fx('⭐', tx, tgtY());
+      if (n >= 3) { alive = false; cancelAnimationFrame(raf); setTimeout(async () => { await say([V.break2]); $('#scene').classList.remove('tall'); next(); }, 400); return; }
+      tg.style.transform = ''; misses = 0; busy = false; reset();
+    }, 1500);
+  };
+  const pt = e => { const r = tw.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now()}; };
+  tw.onpointerdown = e => {
+    if (flying || busy) return;
+    const p = pt(e); if (Math.hypot(p.x - bx, p.y - by) > 90) return;   // 공 근처를 눌러야 잡힌다
+    drag = p; trail = [p]; tw.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0;
+  };
+  tw.onpointermove = e => {
+    if (!drag) return; const p = pt(e); trail.push(p); if (trail.length > 8) trail.shift();
+    place(ball, p.x, Math.min(p.y, home().y + 20));
+  };
+  tw.onpointerup = tw.onpointercancel = e => {
+    if (!drag) return; const p = pt(e); trail.push(p); drag = null;
+    const a = trail.find(q => p.t - q.t < 140) || trail[0], dt = Math.max(16, p.t - a.t) / 1000;
+    let fvx = (p.x - a.x) / dt, fvy = (p.y - a.y) / dt;
+    if (fvy > -250) { reset(); return; }                     // 위로 밀지 않았으면 던지지 않는다
+    const k = Math.min(1, 1900 / Math.hypot(fvx, fvy));      // 너무 빠르면 줄인다
+    bx = p.x; by = Math.min(p.y, home().y + 20); vx = fvx * k; vy = fvy * k; flying = true;
+  };
+  reset(); raf = requestAnimationFrame(tick);
+  L.stopGame = () => { alive = false; cancelAnimationFrame(raf); $('#scene') && $('#scene').classList.remove('tall'); };
 }
 function stopListen() {
   if (L && L.timer) { clearInterval(L.timer); L.timer = null; }
+  if (L && L.stopGame) { L.stopGame(); L.stopGame = null; }
   if (listen.t) clearTimeout(listen.t);
   listen.final = listen.partial = listen.state = null;
   if (listen.on && D) { listen.on = false; D.stop().catch(() => {}); }
@@ -779,6 +875,15 @@ $('#parBtn').onclick = parentGate;
 updBar();
 showMap();
 setTimeout(preload, 1500);
+// 모리 선생님 눈 깜빡임과 두리번거리기: 가끔, 때로는 두 번 연달아
+(function blinkLoop() {
+  const all = document.querySelectorAll('.mori');
+  const shut = () => all.forEach(m => m.classList.add('blink')), open = () => all.forEach(m => m.classList.remove('blink'));
+  shut(); setTimeout(open, 130);
+  if (Math.random() < 0.25) setTimeout(() => { shut(); setTimeout(open, 120); }, 300);
+  if (Math.random() < 0.3) { const dx = (Math.random() < 0.5 ? -1 : 1) * 2.5; all.forEach(m => { const e = m.querySelector('.meyes'); e.classList.add('look'); e.style.transform = `translateX(${dx}px)`; setTimeout(() => { e.style.transform = ''; }, 1400); }); }
+  setTimeout(blinkLoop, 2200 + Math.random() * 3500);
+})();
 
 /* ---------- 앱으로 단독 실행할 때: 브라우저 음성 인식 + 오프라인 저장 ---------- */
 function webDictation() {
