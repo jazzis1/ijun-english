@@ -393,6 +393,7 @@ const V = {
   gotIt: ['ko', '잡았다!'],
   rest: ['ko', '별 열매가 잠깐 쉬고 있어. 지금이야!'],
   sayMic: ['ko', '이번엔 이준이 차례! 빨간 버튼을 누르고, 따라 말해 봐!'],
+  sayAuto: ['ko', '이번엔 이준이 차례! 선생님 말이 끝나면, 따라 말해 봐!'],
   sayLoud: ['ko', '이번엔 이준이 차례! 큰 소리로 따라 말해 봐!'],
   sayAgain: ['ko', '따라 말해 봐!'],
   retry: ['ko', '한 번만 더 들어 보고, 말해 볼까?'],
@@ -429,7 +430,7 @@ const E = {
 function allLines() {
   const out = [], add = ln => out.push(ln);
   V.hello.forEach(add);
-  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
+  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayAuto, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
   [1, 2, 3, 4, 5].forEach(l => V.placed(l).forEach(add));
   [2, 3, 4, 5].forEach(l => add(V.levelUp(l)));
   [1, 2, 3].forEach(n => add(V.done(n)));
@@ -706,14 +707,14 @@ function stopListen() {
   if (L && L.timer) { clearInterval(L.timer); L.timer = null; }
   if (L && L.stopGame) { L.stopGame(); L.stopGame = null; }
   if (listen.t) clearTimeout(listen.t);
-  listen.final = listen.partial = listen.state = null;
+  listen.final = listen.partial = listen.state = listen.cur = null;
   if (listen.on && D) { listen.on = false; D.stop().catch(() => {}); }
 }
 function speak(c, x, first) {
   const target = x.en;
   let tries = 0;
   scene(`<div class="pop"><div class="pic">${picHTML(x)}</div><p class="word">${esc(target)}</p></div><p class="heard" id="heard"></p>`);
-  say([first ? (D ? V.sayMic : V.sayLoud) : V.sayAgain, ['en', target]]);
+  const intro = say([first ? (D ? V.sayAuto : V.sayLoud) : V.sayAgain, ['en', target]]);
   const sub = (t, cls = '') => { const e = $('#heard'); if (e) { e.textContent = t; e.className = 'heard ' + cls; } };
   const success = async (soft) => {
     stopListen();
@@ -730,36 +731,42 @@ function speak(c, x, first) {
   }
   act(`<button class="mic" id="mic">${MIC}<span>말하기</span></button><button id="skip" style="align-self:center">건너뛰기</button>`);
   $('#skip').onclick = () => { helped(x); next(); };
-  $('#mic').onclick = () => {
-    if (listen.on) return;
+  const stepI = L.i, here = () => L && L.i === stepI && $('#mic');
+  // 한 번 듣기: 말이 멈추면 바로 판정하고, 휴대폰이 '끝' 신호를 늦게 줘도 기다리지 않는다
+  const listenOnce = auto => {
+    if (listen.on || !D || !here()) return;
     shut();
-    const p = D.start();
-    listen.on = true; $('#mic').classList.add('on'); fb('듣고 있어…');
-    p.catch(e => {
-      listen.on = false; $('#mic') && $('#mic').classList.remove('on');
-      if (e && e.code === 'not_granted') { D = null; speak(c, x, first); }
-      else fb('마이크를 다시 눌러 줘.');
-    });
-    // 휴대폰은 '확정된 결과' 없이 끝나는 일이 많아서, 중간에 들린 말(partial)도 모아서 판정한다
-    let heard = '', last = '', done = false;
-    sub('🎤 …');
-    const check = t => { if (!done && heardOK(target, t)) { done = true; sub('“' + t.trim() + '”', 'ok'); success(false); return true; } return false; };
-    listen.partial = ({text}) => { last = text; sub('“' + text + '”'); fb('듣고 있어…'); check(heard + ' ' + text); };
-    listen.final = ({text}) => { heard += ' ' + text; last = ''; sub('“' + text.split(' ').slice(0, 8).join(' ') + '”'); check(heard); };
-    listen.state = ({state}) => {
-      if (state !== 'idle') return;
-      listen.on = false; const m = $('#mic'); if (m) m.classList.remove('on');
-      if (!listen.final || done) return;
+    const me = {}; listen.cur = me;
+    let heard = '', last = '', done = false, quietT = 0;
+    const mic = $('#mic'); listen.on = true; mic.classList.add('on'); sub('');
+    fb(auto ? '이제 이준이 차례! 말해 봐~' : '듣고 있어…');
+    const off = () => { listen.on = false; clearTimeout(quietT); clearTimeout(listen.t); const m = $('#mic'); if (m) m.classList.remove('on'); };
+    const check = t => { if (!done && heardOK(target, t)) { done = true; off(); D.stop().catch(() => {}); sub('“' + t.trim() + '”', 'ok'); success(false); return true; } return false; };
+    const judge = () => {
+      if (done || listen.cur !== me) return; done = true; off();
+      D.stop().catch(() => {});
       const all = (heard + ' ' + last).trim();
-      if (check(all)) return;
+      if (heardOK(target, all)) { sub('“' + all + '”', 'ok'); return success(false); }
       tries++;
-      sub(all ? '“' + all + '”' : '(소리가 안 들렸어)', 'no');
-      if (tries >= 2) { helped(x); done = true; return success(all.length > 0); }
-      fb(all ? '거의 다 왔어!' : '소리가 잘 안 들렸어. 마이크를 누르고 크게 말해 봐!');
-      say([V.retry, ['en', target]]);
+      sub(all ? '“' + all + '”' : '', 'no');
+      if (tries >= 2) { helped(x); return success(all.length > 0); }
+      fb(all ? '거의 다 왔어! 한 번 더!' : '소리가 잘 안 들렸어. 크게 말해 봐!');
+      say([V.retry, ['en', target]]).then(() => { if (here() && !listen.on) listenOnce(true); });
     };
-    listen.t = setTimeout(() => { if (listen.on) D.stop().catch(() => {}); }, 7000);
+    const quiet = ms => { clearTimeout(quietT); quietT = setTimeout(judge, ms); };
+    listen.partial = ({text}) => { last = text; sub('“' + text.split(' ').slice(0, 6).join(' ') + '”'); if (!check(heard + ' ' + text)) quiet(1300); };
+    listen.final = ({text}) => { heard += ' ' + text; last = ''; sub('“' + text.split(' ').slice(0, 6).join(' ') + '”'); if (!check(heard)) quiet(700); };
+    listen.state = ({state}) => { if (state === 'idle') judge(); };
+    listen.t = setTimeout(judge, 6000);
+    D.start().catch(e => {
+      if (done || listen.cur !== me) return; done = true; off();
+      if (e && e.code === 'not_granted') { D = null; speak(c, x, first); }
+      else fb(auto ? '주황 버튼을 누르고 말해 봐!' : '마이크를 다시 눌러 줘.');
+    });
   };
+  $('#mic').onclick = () => listenOnce(false);
+  // 모리 선생님이 말을 마치면, 버튼을 누르지 않아도 바로 듣기 시작한다
+  intro.then(() => { if (here() && !listen.on) listenOnce(true); });
 }
 function build(c, x) {
   const lv = c.lv;
