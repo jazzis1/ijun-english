@@ -348,7 +348,7 @@ function bestVoice(lang) {
 const VOICES = [['buttery', '부드러운 목소리'], ['airy', '맑은 목소리'], ['glassy', '또랑또랑한 목소리'], ['rounded', '포근한 목소리']];
 // 녹음 파일: audio/index.json 에 이름이 있는 대사는 파일(audio/<id>.mp3)로 재생한다
 // AV: 녹음 묶음의 버전. 올릴 때마다 바뀌어서, 화면과 목소리가 늘 같은 버전끼리 쓰인다
-const AV = 'ba0937da';
+const AV = '88f60795';
 let CLIPS = new Set(), clipsLoaded = false;
 const clipsReady = fetch('audio/index.json?v=' + AV).then(r => r.ok ? r.json() : []).then(a => { CLIPS = new Set(a); clipsLoaded = true; }).catch(() => {});
 // 녹음 파일은 16개 묶음(audio/p-0.json … p-f.json)으로 받아 둔다
@@ -491,7 +491,7 @@ const V = {
   sayAuto: ['ko', '이번엔 이준이 차례야. 선생님 말 잘 듣고, 따라서 말해 볼래?'],
   sayLoud: ['ko', '이번엔 이준이 차례야. 큰 소리로 따라서 말해 볼래?'],
   sayAgain: ['ko', '따라서 말해 봐.'],
-  retry: ['ko', '거의 비슷했어. 한 번만 더 듣고 말해 볼까?'],
+  retry: ['ko', '한 번만 더 잘 듣고, 따라서 말해 볼까?'],
   order: ['ko', '단어를 순서대로 눌러서, 문장을 만들어 볼까?'],
   first: ['ko', '첫 글자는 뭘까?'],
   spell: ['ko', '글자를 하나씩 눌러서, 단어를 만들어 볼까?'],
@@ -570,23 +570,27 @@ const words = s => s.toLowerCase().replace(/\b(\d{1,2})\b/g, (m, d) => NUMW[+d] 
 // 아이 발음에 너그럽도록 소리 모양만 남긴 열쇠: 비슷한 소리를 한 글자로 묶는다
 const soundKey = w => w.toLowerCase().replace(/ph/g, 'f').replace(/th/g, 't').replace(/sh|ch|j|z/g, 's').replace(/ck|q|c(?=[aou])|k/g, 'k').replace(/c/g, 's')
   .replace(/[bp]/g, 'p').replace(/[dt]/g, 't').replace(/[gk]/g, 'k').replace(/[fv]/g, 'f').replace(/[lr]/g, 'r').replace(/[mn]/g, 'n').replace(/[aeiouy]+/g, 'a').replace(/(.)\1+/g, '$1').replace(/[wh']/g, '');
-const JUDGE = {easy: [0.45, 0.5], normal: [0.6, 0.6], hard: [0.8, 0.85]};
+const JUDGE = {easy: [0.5, 0.5], normal: [0.6, 0.6], hard: [0.8, 0.85]};
+// 첫소리 무리: 아이가 헷갈리기 쉬운 소리(b/p, d/t/th, g/k/c, f/v/ph, l/r, s/z/j/sh/ch)는 한 무리, 모음은 모두 한 무리
+const first = w => { const c = w.slice(0, 2); if (/^(th)/.test(c)) return 't'; if (/^(ph)/.test(c)) return 'f'; if (/^(sh|ch)/.test(c)) return 's'; if (/^c[eiy]/.test(c)) return 's';
+  const g = {b: 'p', p: 'p', d: 't', t: 't', g: 'k', k: 'k', c: 'k', q: 'k', f: 'f', v: 'f', l: 'r', r: 'r', s: 's', z: 's', j: 's', x: 'k', a: 'v', e: 'v', i: 'v', o: 'v', u: 'v'}; return g[c[0]] || c[0]; };
 function wordOK(w, h, lvl) {
   if (h === w) return true;
   if (SAME[w] && SAME[w].split(' ').includes(h)) return true;
   const sim = 1 - lev(h, w) / Math.max(h.length, w.length);
-  if (sim >= JUDGE[lvl][0]) return true;
-  if (lvl === 'hard') return false;
-  const a = soundKey(w), b = soundKey(h);
-  if (a === b) return true;
-  // 너그럽게: 첫소리가 같고 소리 모양이 꽤 닮았으면 맞음
-  return lvl === 'easy' && a[0] === b[0] && 1 - lev(a, b) / Math.max(a.length, b.length) >= 0.5;
+  if (lvl === 'hard') return sim >= JUDGE.hard[0];
+  // 첫소리가 다르면 다른 단어 (cat 과 hat, bear 와 pig 를 가른다)
+  if (first(w) !== first(h)) return false;
+  // 짧은 단어는 한 글자만 달라도 다른 단어가 되기 쉬워서, 소리 모양이 같을 때만 너그럽게 본다
+  if (soundKey(w) === soundKey(h) && Math.abs(w.length - h.length) <= 2 && sim >= 0.4) return true;
+  if (w.length <= 3) return sim >= 0.66;
+  return sim >= JUDGE[lvl][0];
 }
 function heardOK(target, heard) {
   const lvl = JUDGE[S.judge] ? S.judge : 'easy';
-  const tw = words(target), hw = words(heard);
+  let tw = words(target); const hw = words(heard);
   if (!hw.length) return false;
-  // 한 글자(알파벳)는 들은 말 어디에든 그 글자 소리가 있으면 맞음
+  if (tw.length > 1) tw = tw.filter(w => !/^(a|an|the)$/.test(w));
   const hit = tw.filter(w => hw.some(h => wordOK(w, h, lvl))).length;
   return hit / tw.length >= JUDGE[lvl][1];
 }
