@@ -1,5 +1,5 @@
 // 한 번 받은 화면과 목소리 파일을 패드에 저장해 두고, 인터넷이 없어도 열리게 한다
-const C = 'ijun-v5';
+const C = 'ijun-v6';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

@@ -393,6 +393,7 @@ const V = {
   gotIt: ['ko', '잡았다!'],
   rest: ['ko', '별 열매가 잠깐 쉬고 있어. 지금이야!'],
   sayMic: ['ko', '이번엔 이준이 차례! 빨간 버튼을 누르고, 따라 말해 봐!'],
+  goodTry: ['ko', '괜찮아! 이 단어는 다음에 또 같이 연습해 보자.'],
   sayAuto: ['ko', '이번엔 이준이 차례! 선생님 말이 끝나면, 따라 말해 봐!'],
   sayLoud: ['ko', '이번엔 이준이 차례! 큰 소리로 따라 말해 봐!'],
   sayAgain: ['ko', '따라 말해 봐!'],
@@ -430,7 +431,7 @@ const E = {
 function allLines() {
   const out = [], add = ln => out.push(ln);
   V.hello.forEach(add);
-  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayAuto, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
+  [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayAuto, V.goodTry, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
   [1, 2, 3, 4, 5].forEach(l => V.placed(l).forEach(add));
   [2, 3, 4, 5].forEach(l => add(V.levelUp(l)));
   [1, 2, 3].forEach(n => add(V.done(n)));
@@ -723,9 +724,18 @@ function speak(c, x, first) {
     await say([['en', pick(PRAISE)]]);
     next();
   };
+  // 두 번 다 못 맞히면 칭찬하지 않고, 다정하게 다음으로 넘어간다
+  const moveOn = async () => {
+    stopListen(); helped(x);
+    $('#act').querySelectorAll('button').forEach(z => z.disabled = true);
+    fb('괜찮아, 다음에 또 연습하자!');
+    await say([V.goodTry]);
+    next();
+  };
   if (!D) {
-    act(`<button class="go" id="said">말했어요!</button><button id="skip">건너뛰기</button>`);
-    $('#said').onclick = () => success(false);
+    // 마이크가 없으면 맞았는지 알 수 없으니, 칭찬 없이 다음으로만 간다
+    act(`<button class="go" id="said">따라 말했어요</button><button id="skip">건너뛰기</button>`);
+    $('#said').onclick = () => { $('#said').disabled = true; fb('좋아, 다음으로 가자!'); setTimeout(next, 600); };
     $('#skip').onclick = () => { helped(x); next(); };
     return;
   }
@@ -749,24 +759,31 @@ function speak(c, x, first) {
       if (heardOK(target, all)) { sub('“' + all + '”', 'ok'); return success(false); }
       tries++;
       sub(all ? '“' + all + '”' : '', 'no');
-      if (tries >= 2) { helped(x); return success(all.length > 0); }
+      if (tries >= 2) return moveOn();
       fb(all ? '거의 다 왔어! 한 번 더!' : '소리가 잘 안 들렸어. 크게 말해 봐!');
-      say([V.retry, ['en', target]]).then(() => { if (here() && !listen.on) listenOnce(true); });
+      say([V.retry, ['en', target]]).then(() => setTimeout(() => { if (here() && !listen.on) listenOnce(true); }, 450));
     };
     const quiet = ms => { clearTimeout(quietT); quietT = setTimeout(judge, ms); };
     listen.partial = ({text}) => { last = text; sub('“' + text.split(' ').slice(0, 6).join(' ') + '”'); if (!check(heard + ' ' + text)) quiet(1300); };
     listen.final = ({text}) => { heard += ' ' + text; last = ''; sub('“' + text.split(' ').slice(0, 6).join(' ') + '”'); if (!check(heard)) quiet(700); };
-    listen.state = ({state}) => { if (state === 'idle') judge(); };
+    let started = false;
+    listen.state = ({state}) => {
+      if (state !== 'idle') { started = true; return; }
+      // 마이크가 켜지지도 못하고 끝났으면(휴대폰이 자동 켜기를 막음) 틀린 걸로 세지 않는다
+      if (!started && !done && listen.cur === me) { done = true; off(); fb('주황 버튼을 누르고 말해 봐!'); return; }
+      judge();
+    };
     listen.t = setTimeout(judge, 6000);
     D.start().catch(e => {
       if (done || listen.cur !== me) return; done = true; off();
-      if (e && e.code === 'not_granted') { D = null; speak(c, x, first); }
-      else fb(auto ? '주황 버튼을 누르고 말해 봐!' : '마이크를 다시 눌러 줘.');
+      // 자동으로 켤 때 막힌 건 휴대폰 보안 때문이라 버튼으로만 다시 켜면 된다. 직접 눌렀는데 막힌 경우만 마이크를 끈다
+      if (e && e.code === 'not_granted' && !auto) { D = null; speak(c, x, first); }
+      else fb('주황 버튼을 누르고 말해 봐!');
     });
   };
   $('#mic').onclick = () => listenOnce(false);
   // 모리 선생님이 말을 마치면, 버튼을 누르지 않아도 바로 듣기 시작한다
-  intro.then(() => { if (here() && !listen.on) listenOnce(true); });
+  intro.then(() => setTimeout(() => { if (here() && !listen.on) listenOnce(true); }, 450));
 }
 function build(c, x) {
   const lv = c.lv;
