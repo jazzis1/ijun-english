@@ -273,10 +273,10 @@ function bestVoice(lang) {
 const VOICES = [['buttery', '부드러운 목소리'], ['airy', '맑은 목소리'], ['glassy', '또랑또랑한 목소리'], ['rounded', '포근한 목소리']];
 // 녹음 파일: audio/index.json 에 이름이 있는 대사는 파일(audio/<id>.mp3)로 재생한다
 let CLIPS = new Set();
-fetch('../audio/index.json').then(r => r.ok ? r.json() : []).then(a => { CLIPS = new Set(a); }).catch(() => {});
+fetch('audio/index.json').then(r => r.ok ? r.json() : []).then(a => { CLIPS = new Set(a); }).catch(() => {});
 // 녹음 파일은 16개 묶음(audio/p-0.json … p-f.json)으로 받아 둔다
 const PACKS = {}, URLS = {};
-const loadPack = k => PACKS[k] || (PACKS[k] = fetch('../audio/p-' + k + '.json').then(r => r.ok ? r.json() : {}).catch(() => { delete PACKS[k]; return {}; }));
+const loadPack = k => PACKS[k] || (PACKS[k] = fetch('audio/p-' + k + '.json').then(r => r.ok ? r.json() : {}).catch(() => { delete PACKS[k]; return {}; }));
 async function clipURL(id) {
   if (URLS[id]) return URLS[id];
   const p = await loadPack(id[3]);
