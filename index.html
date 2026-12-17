@@ -218,58 +218,121 @@ const j = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 
 const LV = ['알파벳 숲', '소리 마을', '단어 동산', '문장 강', '대화 성'];
 const CH = [
  {id:'c1',lv:1,t:'A B C 숲길',tip:"간식으로 사과를 줄 때 'Apple!' 하고 건네 보세요.",items:[
-  {en:'apple',ko:'사과',pic:'🍎'},{en:'bear',ko:'곰',pic:'🐻'},{en:'cat',ko:'고양이',pic:'🐱'}]},
+  {en:'apple',ko:'사과',pic:'🍎'},{en:'bear',ko:'곰',pic:'🐻'},{en:'cat',ko:'고양이',pic:'🐱'},
+  {en:'ant',ko:'개미',pic:'🐜'},{en:'ball',ko:'공',pic:'⚽'},{en:'car',ko:'자동차',pic:'🚗'},
+  {en:'airplane',ko:'비행기',pic:'✈️'},{en:'bee',ko:'꿀벌',pic:'🐝'},{en:'cake',ko:'케이크',pic:'🍰'},
+  {en:'ambulance',ko:'구급차',pic:'🚑'},{en:'boat',ko:'배',pic:'⛵'},{en:'cow',ko:'소',pic:'🐮'}]},
  {id:'c2',lv:1,t:'D E F 시냇가',tip:"아침에 달걀을 먹을 때 'Egg!' 하고 말해 보세요.",items:[
-  {en:'dog',ko:'강아지',pic:'🐶'},{en:'egg',ko:'달걀',pic:'🥚'},{en:'fish',ko:'물고기',pic:'🐟'}]},
+  {en:'dog',ko:'강아지',pic:'🐶'},{en:'egg',ko:'달걀',pic:'🥚'},{en:'fish',ko:'물고기',pic:'🐟'},
+  {en:'duck',ko:'오리',pic:'🦆'},{en:'ear',ko:'귀',pic:'👂'},{en:'fox',ko:'여우',pic:'🦊'},
+  {en:'door',ko:'문',pic:'🚪'},{en:'eye',ko:'눈',pic:'👁️'},{en:'flower',ko:'꽃',pic:'🌸'},
+  {en:'drum',ko:'북',pic:'🥁'},{en:'envelope',ko:'편지 봉투',pic:'✉️'},{en:'fork',ko:'포크',pic:'🍴'}]},
  {id:'c3',lv:1,t:'G H I 언덕',tip:"모자를 쓸 때 'Hat!' 하고 말해 보세요.",items:[
-  {en:'grapes',ko:'포도',pic:'🍇'},{en:'hat',ko:'모자',pic:'🎩'},{en:'ice',ko:'얼음',pic:'🧊'}]},
+  {en:'grapes',ko:'포도',pic:'🍇'},{en:'hat',ko:'모자',pic:'🎩'},{en:'ice',ko:'얼음',pic:'🧊'},
+  {en:'goat',ko:'염소',pic:'🐐'},{en:'horse',ko:'말',pic:'🐴'},{en:'island',ko:'섬',pic:'🏝️'},
+  {en:'gift',ko:'선물',pic:'🎁'},{en:'house',ko:'집',pic:'🏠'},{en:'insect',ko:'곤충',pic:'🐛'},
+  {en:'guitar',ko:'기타',pic:'🎸'},{en:'heart',ko:'하트',pic:'❤️'},{en:'helicopter',ko:'헬리콥터',pic:'🚁'}]},
  {id:'c4',lv:1,t:'J K L M 들판',tip:"밤하늘을 보며 'Moon!' 하고 달을 찾아 보세요.",items:[
-  {en:'juice',ko:'주스',pic:'🧃'},{en:'kite',ko:'연',pic:'🪁'},{en:'lion',ko:'사자',pic:'🦁'},{en:'moon',ko:'달',pic:'🌙'}]},
- {id:'c5',lv:2,t:'-at 오두막',tip:"cat, hat, bat처럼 끝소리가 같은 말을 번갈아 말해 보세요.",items:[
-  {en:'cat',ko:'고양이',pic:'🐱'},{en:'hat',ko:'모자',pic:'🎩'},{en:'bat',ko:'박쥐',pic:'🦇'}]},
- {id:'c6',lv:2,t:'-og -ig 연못',tip:"동물 소리 놀이를 하며 dog, frog, pig를 말해 보세요.",items:[
-  {en:'dog',ko:'강아지',pic:'🐶'},{en:'frog',ko:'개구리',pic:'🐸'},{en:'pig',ko:'돼지',pic:'🐷'},{en:'log',ko:'통나무',pic:'🪵'}]},
+  {en:'juice',ko:'주스',pic:'🧃'},{en:'kite',ko:'연',pic:'🪁'},{en:'lion',ko:'사자',pic:'🦁'},{en:'moon',ko:'달',pic:'🌙'},
+  {en:'jacket',ko:'재킷',pic:'🧥'},{en:'key',ko:'열쇠',pic:'🔑'},{en:'leaf',ko:'나뭇잎',pic:'🍃'},{en:'milk',ko:'우유',pic:'🥛'},
+  {en:'jeans',ko:'청바지',pic:'👖'},{en:'king',ko:'왕',pic:'🤴'},{en:'lemon',ko:'레몬',pic:'🍋'},{en:'mouse',ko:'생쥐',pic:'🐭'},
+  {en:'kangaroo',ko:'캥거루',pic:'🦘'}]},
+ {id:'c5',lv:2,t:'-at -an -ap 오두막',tip:"cat, hat, bat처럼 끝소리가 같은 말을 번갈아 말해 보세요.",items:[
+  {en:'cat',ko:'고양이',pic:'🐱'},{en:'hat',ko:'모자',pic:'🎩'},{en:'bat',ko:'박쥐',pic:'🦇'},
+  {en:'rat',ko:'쥐',pic:'🐀'},{en:'can',ko:'깡통',pic:'🥫'},{en:'pan',ko:'프라이팬',pic:'🍳'},
+  {en:'man',ko:'남자',pic:'👨'},{en:'van',ko:'승합차',pic:'🚐'},{en:'cap',ko:'야구 모자',pic:'🧢'},
+  {en:'map',ko:'지도',pic:'🗺️'},{en:'nap',ko:'낮잠',pic:'😴'},{en:'tap',ko:'수도꼭지',pic:'🚰'}]},
+ {id:'c6',lv:2,t:'-og -ig -ot -ox 연못',tip:"동물 소리 놀이를 하며 dog, frog, pig를 말해 보세요.",items:[
+  {en:'dog',ko:'강아지',pic:'🐶'},{en:'frog',ko:'개구리',pic:'🐸'},{en:'pig',ko:'돼지',pic:'🐷'},{en:'log',ko:'통나무',pic:'🪵'},
+  {en:'jog',ko:'달리기',pic:'🏃'},{en:'pot',ko:'냄비',pic:'🍲'},{en:'hot',ko:'뜨거운',pic:'🔥'},{en:'dot',ko:'점',pic:'🔴'},
+  {en:'box',ko:'상자',pic:'📦'},{en:'ox',ko:'황소',pic:'🐂'}]},
  {id:'c7',lv:2,t:'짧은 소리 정거장',tip:"버스를 보면 'Bus!', 잘 때는 'Bed!' 하고 말해 보세요.",items:[
-  {en:'sun',ko:'해',pic:'☀️'},{en:'bus',ko:'버스',pic:'🚌'},{en:'bed',ko:'침대',pic:'🛏️'},{en:'hen',ko:'암탉',pic:'🐔'}]},
+  {en:'sun',ko:'해',pic:'☀️'},{en:'bus',ko:'버스',pic:'🚌'},{en:'bed',ko:'침대',pic:'🛏️'},{en:'hen',ko:'암탉',pic:'🐔'},
+  {en:'cup',ko:'컵',pic:'☕'},{en:'bug',ko:'벌레',pic:'🐞'},{en:'nut',ko:'땅콩',pic:'🥜'},{en:'ten',ko:'열',pic:'🔟'},
+  {en:'pen',ko:'펜',pic:'🖊️'},{en:'net',ko:'그물',pic:'🥅'},{en:'web',ko:'거미줄',pic:'🕸️'},{en:'sock',ko:'양말',pic:'🧦'}]},
  {id:'c8',lv:3,t:'알록달록 색깔 동산',tip:"옷을 입을 때 'Red? Blue?' 하고 색깔을 물어보세요.",items:[
-  {en:'red',ko:'빨강',c:'#e8392b'},{en:'blue',ko:'파랑',c:'#2f6fe4'},{en:'yellow',ko:'노랑',c:'#ffd02e'},{en:'green',ko:'초록',c:'#2fb24c'}]},
+  {en:'red',ko:'빨강',c:'#e8392b'},{en:'blue',ko:'파랑',c:'#2f6fe4'},{en:'yellow',ko:'노랑',c:'#ffd02e'},{en:'green',ko:'초록',c:'#2fb24c'},
+  {en:'orange',ko:'주황',c:'#ff8a1f'},{en:'purple',ko:'보라',c:'#8e44c9'},{en:'pink',ko:'분홍',c:'#ff8fc2'},{en:'brown',ko:'갈색',c:'#8b5a2b'},
+  {en:'black',ko:'검정',c:'#222222'},{en:'white',ko:'하양',c:'#ffffff'},{en:'gray',ko:'회색',c:'#9aa3ad'}]},
  {id:'c9',lv:3,t:'동물 친구들',tip:"동물 그림책을 보며 영어 이름을 같이 말해 보세요.",items:[
-  {en:'rabbit',ko:'토끼',pic:'🐰'},{en:'monkey',ko:'원숭이',pic:'🐵'},{en:'elephant',ko:'코끼리',pic:'🐘'},{en:'tiger',ko:'호랑이',pic:'🐯'}]},
- {id:'c10',lv:3,t:'과일 가게',tip:"장 볼 때 과일 이름을 영어로 맞히기 놀이를 해 보세요.",items:[
-  {en:'banana',ko:'바나나',pic:'🍌'},{en:'orange',ko:'오렌지',pic:'🍊'},{en:'strawberry',ko:'딸기',pic:'🍓'},{en:'watermelon',ko:'수박',pic:'🍉'}]},
+  {en:'rabbit',ko:'토끼',pic:'🐰'},{en:'monkey',ko:'원숭이',pic:'🐵'},{en:'elephant',ko:'코끼리',pic:'🐘'},{en:'tiger',ko:'호랑이',pic:'🐯'},
+  {en:'chicken',ko:'닭',pic:'🐓'},{en:'sheep',ko:'양',pic:'🐑'},{en:'squirrel',ko:'다람쥐',pic:'🐿️'},{en:'owl',ko:'부엉이',pic:'🦉'},
+  {en:'wolf',ko:'늑대',pic:'🐺'},{en:'deer',ko:'사슴',pic:'🦌'},{en:'camel',ko:'낙타',pic:'🐫'},{en:'koala',ko:'코알라',pic:'🐨'}]},
+ {id:'c10',lv:3,t:'과일 채소 가게',tip:"장 볼 때 과일 이름을 영어로 맞히기 놀이를 해 보세요.",items:[
+  {en:'banana',ko:'바나나',pic:'🍌'},{en:'orange',ko:'오렌지',pic:'🍊'},{en:'strawberry',ko:'딸기',pic:'🍓'},{en:'watermelon',ko:'수박',pic:'🍉'},
+  {en:'peach',ko:'복숭아',pic:'🍑'},{en:'cherry',ko:'체리',pic:'🍒'},{en:'pineapple',ko:'파인애플',pic:'🍍'},{en:'pear',ko:'배',pic:'🍐'},
+  {en:'kiwi',ko:'키위',pic:'🥝'},{en:'tomato',ko:'토마토',pic:'🍅'},{en:'carrot',ko:'당근',pic:'🥕'},{en:'corn',ko:'옥수수',pic:'🌽'}]},
  {id:'c11',lv:3,t:'숫자 별자리',tip:"계단을 오르며 'One, two, three!' 하고 세어 보세요.",items:[
   {en:'one',ko:'하나',pic:'⭐',line:'One. One star!',find:'Find one star!'},
   {en:'two',ko:'둘',pic:'⭐⭐',line:'Two. Two stars!',find:'Find two stars!'},
   {en:'three',ko:'셋',pic:'⭐⭐⭐',line:'Three. Three stars!',find:'Find three stars!'},
-  {en:'four',ko:'넷',pic:'⭐⭐\n⭐⭐',line:'Four. Four stars!',find:'Find four stars!'}]},
+  {en:'four',ko:'넷',pic:'⭐⭐\n⭐⭐',line:'Four. Four stars!',find:'Find four stars!'},
+  {en:'five',ko:'다섯',pic:'⭐⭐⭐\n⭐⭐',line:'Five. Five stars!',find:'Find five stars!'},
+  {en:'six',ko:'여섯',pic:'⭐⭐⭐\n⭐⭐⭐',line:'Six. Six stars!',find:'Find six stars!'},
+  {en:'seven',ko:'일곱',pic:'⭐⭐⭐⭐\n⭐⭐⭐',line:'Seven. Seven stars!',find:'Find seven stars!'},
+  {en:'eight',ko:'여덟',pic:'⭐⭐⭐⭐\n⭐⭐⭐⭐',line:'Eight. Eight stars!',find:'Find eight stars!'},
+  {en:'nine',ko:'아홉',pic:'⭐⭐⭐\n⭐⭐⭐\n⭐⭐⭐',line:'Nine. Nine stars!',find:'Find nine stars!'},
+  {en:'ten',ko:'열',pic:'⭐⭐⭐⭐⭐\n⭐⭐⭐⭐⭐',line:'Ten. Ten stars!',find:'Find ten stars!'}]},
  {id:'c12',lv:4,t:'소풍 가는 날',tip:"내일 현관에서 'Let's go!' 하고 함께 말해 보세요.",items:[
   {en:'An apple, please.',ko:'사과 주세요.',pic:'🍎'},{en:"Let's go!",ko:'가자!',pic:'🐕'},
-  {en:'Throw the ball!',ko:'공을 던져!',pic:'🎾'},{en:"Let's go home!",ko:'집에 가자!',pic:'🏡'}]},
+  {en:'Throw the ball!',ko:'공을 던져!',pic:'🎾'},{en:"Let's go home!",ko:'집에 가자!',pic:'🏡'},
+  {en:'I am hungry.',ko:'나 배고파.',pic:'🍽️'},{en:'Look at the bird!',ko:'저 새 좀 봐!',pic:'🐦'},
+  {en:'Wash your hands.',ko:'손 씻자.',pic:'🧼'},{en:'Sit down, please.',ko:'앉아 주세요.',pic:'🪑'},
+  {en:'Open the door.',ko:'문 열어 줘.',pic:'🚪'},{en:'Water, please.',ko:'물 주세요.',pic:'💧'}]},
  {id:'c13',lv:4,t:'내가 좋아하는 것',tip:"'I like ___.' 놀이로 서로 좋아하는 것을 말해 보세요.",items:[
   {en:'I like dogs.',ko:'나는 강아지가 좋아.',pic:'🐶'},{en:'I like pizza.',ko:'나는 피자가 좋아.',pic:'🍕'},
-  {en:'I like trains.',ko:'나는 기차가 좋아.',pic:'🚂'},{en:'I like ice cream.',ko:'나는 아이스크림이 좋아.',pic:'🍦'}]},
+  {en:'I like trains.',ko:'나는 기차가 좋아.',pic:'🚂'},{en:'I like ice cream.',ko:'나는 아이스크림이 좋아.',pic:'🍦'},
+  {en:'I like cats.',ko:'나는 고양이가 좋아.',pic:'🐱'},{en:'I like bananas.',ko:'나는 바나나가 좋아.',pic:'🍌'},
+  {en:'I like soccer.',ko:'나는 축구가 좋아.',pic:'⚽'},{en:'I like cookies.',ko:'나는 쿠키가 좋아.',pic:'🍪'},
+  {en:'I like swimming.',ko:'나는 수영이 좋아.',pic:'🏊'},{en:'I like dinosaurs.',ko:'나는 공룡이 좋아.',pic:'🦖'}]},
  {id:'c14',lv:4,t:'어떤 느낌일까?',tip:"목욕물을 만져 보며 'It is hot!' 하고 말해 보세요.",items:[
   {en:'It is big.',ko:'그건 커.',pic:'🐘'},{en:'It is small.',ko:'그건 작아.',pic:'🐭'},
-  {en:'It is hot.',ko:'그건 뜨거워.',pic:'🔥'},{en:'It is cold.',ko:'그건 차가워.',pic:'⛄'}]},
+  {en:'It is hot.',ko:'그건 뜨거워.',pic:'🔥'},{en:'It is cold.',ko:'그건 차가워.',pic:'⛄'},
+  {en:'It is fast.',ko:'그건 빨라.',pic:'🚀'},{en:'It is slow.',ko:'그건 느려.',pic:'🐌'},
+  {en:'It is tall.',ko:'그건 키가 커.',pic:'🦒'},{en:'It is long.',ko:'그건 길어.',pic:'🐍'},
+  {en:'It is soft.',ko:'그건 부드러워.',pic:'🧸'},{en:'It is wet.',ko:'그건 젖었어.',pic:'💦'}]},
  {id:'c15',lv:5,t:'반가워, 친구야',tip:"저녁에 'How are you?' 하고 물어봐 주세요.",items:[
   {q:"Hello! What's your name?",qko:'안녕! 이름이 뭐야?',en:'My name is Ijun.',ko:'내 이름은 이준이야.',pic:'🙋'},
   {q:'How are you?',qko:'기분 어때?',en:"I'm happy!",ko:'나는 행복해!',pic:'😊'},
   {q:'How old are you?',qko:'몇 살이야?',en:"I'm seven.",ko:'나는 일곱 살이야.',pic:'🎂'},
-  {q:'Do you like monsters?',qko:'몬스터 좋아해?',en:'Yes, I do!',ko:'응, 좋아해!',pic:'👍'}]},
+  {q:'Do you like monsters?',qko:'몬스터 좋아해?',en:'Yes, I do!',ko:'응, 좋아해!',pic:'👍'},
+  {q:'What color do you like?',qko:'무슨 색 좋아해?',en:'I like blue.',ko:'나는 파란색이 좋아.',pic:'🔵'},
+  {q:'Are you hungry?',qko:'배고프니?',en:'Yes, I am!',ko:'응, 배고파!',pic:'🍽️'},
+  {q:'Good morning!',qko:'좋은 아침!',en:'Good morning!',ko:'좋은 아침!',pic:'🌅'},
+  {q:'Thank you!',qko:'고마워!',en:"You're welcome!",ko:'천만에!',pic:'🎁'}]},
  {id:'c16',lv:5,t:'놀이터에서',tip:"놀이터에 가면 'Let's play!' 하고 말해 보세요.",items:[
   {q:'Do you want to play?',qko:'같이 놀래?',en:"Yes, let's play!",ko:'응, 같이 놀자!',pic:'🛝'},
   {q:'Are you okay?',qko:'괜찮아?',en:"I'm okay, thank you.",ko:'괜찮아, 고마워.',pic:'🩹'},
   {q:'Can I have a turn?',qko:'나도 해 봐도 돼?',en:'Sure! Here you go.',ko:'그럼! 여기 있어.',pic:'🤝'},
-  {q:'See you tomorrow!',qko:'내일 보자!',en:'Bye-bye!',ko:'안녕!',pic:'👋'}]},
- // 대륙 1단계에 새로 생긴 지역 퀘스트 (레벨 올리기에는 꼭 필요하지 않은 '보너스' 모험)
+  {q:'See you tomorrow!',qko:'내일 보자!',en:'Bye-bye!',ko:'안녕!',pic:'👋'},
+  {q:'Can you jump?',qko:'점프할 수 있어?',en:'Yes, I can!',ko:'응, 할 수 있어!',pic:'🦘'},
+  {q:'Who is it?',qko:'누구야?',en:"It's me!",ko:'나야!',pic:'🚪'},
+  {q:'Are you ready?',qko:'준비됐어?',en:"I'm ready!",ko:'준비됐어!',pic:'🏁'},
+  {q:'Where is the ball?',qko:'공 어디 있어?',en:"It's here!",ko:'여기 있어!',pic:'⚽'}]},
+ // 대륙 지역 퀘스트 ('보너스' 모험: 레벨 올리기에는 꼭 필요하지 않다)
  {id:'s1',lv:3,extra:1,after:'c9',t:'사파리 친구들',tip:"동물 흉내를 내며 'I am a lion!' 하고 놀아 보세요.",items:[
-  {en:'lion',ko:'사자',pic:'🦁'},{en:'giraffe',ko:'기린',pic:'🦒'},{en:'zebra',ko:'얼룩말',pic:'🦓'},{en:'hippo',ko:'하마',pic:'🦛'}]},
+  {en:'lion',ko:'사자',pic:'🦁'},{en:'giraffe',ko:'기린',pic:'🦒'},{en:'zebra',ko:'얼룩말',pic:'🦓'},{en:'hippo',ko:'하마',pic:'🦛'},
+  {en:'rhino',ko:'코뿔소',pic:'🦏'},{en:'gorilla',ko:'고릴라',pic:'🦍'},{en:'leopard',ko:'표범',pic:'🐆'},{en:'flamingo',ko:'홍학',pic:'🦩'},
+  {en:'buffalo',ko:'물소',pic:'🐃'},{en:'parrot',ko:'앵무새',pic:'🦜'}]},
  {id:'s2',lv:3,extra:1,after:'s1',t:'동물원 한 바퀴',tip:"동물원이나 그림책에서 'Look! A panda!' 하고 찾아 보세요.",items:[
-  {en:'snake',ko:'뱀',pic:'🐍'},{en:'crocodile',ko:'악어',pic:'🐊'},{en:'panda',ko:'판다',pic:'🐼'},{en:'penguin',ko:'펭귄',pic:'🐧'}]},
+  {en:'snake',ko:'뱀',pic:'🐍'},{en:'crocodile',ko:'악어',pic:'🐊'},{en:'panda',ko:'판다',pic:'🐼'},{en:'penguin',ko:'펭귄',pic:'🐧'},
+  {en:'sloth',ko:'나무늘보',pic:'🦥'},{en:'hedgehog',ko:'고슴도치',pic:'🦔'},{en:'peacock',ko:'공작',pic:'🦚'},{en:'otter',ko:'수달',pic:'🦦'},
+  {en:'skunk',ko:'스컹크',pic:'🦨'},{en:'llama',ko:'라마',pic:'🦙'}]},
  {id:'o1',lv:3,extra:1,after:'c8',t:'바닷속 친구들',tip:"목욕할 때 장난감으로 'A whale! A shark!' 하고 놀아 보세요.",items:[
-  {en:'crab',ko:'게',pic:'🦀'},{en:'octopus',ko:'문어',pic:'🐙'},{en:'whale',ko:'고래',pic:'🐳'},{en:'shark',ko:'상어',pic:'🦈'}]},
+  {en:'crab',ko:'게',pic:'🦀'},{en:'octopus',ko:'문어',pic:'🐙'},{en:'whale',ko:'고래',pic:'🐳'},{en:'shark',ko:'상어',pic:'🦈'},
+  {en:'squid',ko:'오징어',pic:'🦑'},{en:'shrimp',ko:'새우',pic:'🦐'},{en:'lobster',ko:'바닷가재',pic:'🦞'},{en:'wave',ko:'파도',pic:'🌊'}]},
  {id:'o2',lv:3,extra:1,after:'o1',t:'산호초 탐험',tip:"바다 그림책을 보며 'Where is the turtle?' 하고 물어봐 주세요.",items:[
-  {en:'dolphin',ko:'돌고래',pic:'🐬'},{en:'turtle',ko:'거북이',pic:'🐢'},{en:'seal',ko:'물범',pic:'🦭'},{en:'shell',ko:'조개껍데기',pic:'🐚'}]}
+  {en:'dolphin',ko:'돌고래',pic:'🐬'},{en:'turtle',ko:'거북이',pic:'🐢'},{en:'seal',ko:'물범',pic:'🦭'},{en:'shell',ko:'조개껍데기',pic:'🐚'},
+  {en:'ship',ko:'큰 배',pic:'🚢'},{en:'anchor',ko:'닻',pic:'⚓'},{en:'beach',ko:'바닷가',pic:'🏖️'},{en:'swim',ko:'수영하다',pic:'🏊'}]},
+ // 지역 문장 퀘스트: 그 지역에서 배운 단어로 짧은 문장
+ {id:'o3',lv:4,extra:1,after:'o2',t:'바다 이야기',tip:"바다 그림을 보며 'The whale is big!' 하고 말해 보세요.",items:[
+  {en:'The whale is big.',ko:'고래는 커.',pic:'🐳'},{en:'The crab is red.',ko:'게는 빨개.',pic:'🦀'},
+  {en:'I see a shark!',ko:'상어가 보여!',pic:'🦈'},{en:'The turtle is slow.',ko:'거북이는 느려.',pic:'🐢'},
+  {en:'The fish can swim.',ko:'물고기는 헤엄칠 수 있어.',pic:'🐟'},{en:'I like dolphins.',ko:'나는 돌고래가 좋아.',pic:'🐬'}]},
+ {id:'s3',lv:4,extra:1,after:'s2',t:'사파리 이야기',tip:"동물원에서 'The giraffe is tall!' 하고 말해 보세요.",items:[
+  {en:'I see a lion.',ko:'사자가 보여.',pic:'🦁'},{en:'The giraffe is tall.',ko:'기린은 키가 커.',pic:'🦒'},
+  {en:'The monkey is funny.',ko:'원숭이는 웃겨.',pic:'🐵'},{en:'The elephant is big.',ko:'코끼리는 커.',pic:'🐘'},
+  {en:'The snake is long.',ko:'뱀은 길어.',pic:'🐍'},{en:'The panda is cute.',ko:'판다는 귀여워.',pic:'🐼'}]}
 ];
 
 /* 이 앱만의 몬스터 (각 챕터에 하나) */
@@ -278,7 +341,8 @@ const MON = [
  ['돌콩','돌콩바위','#a08a74',4],['휘리','휘리윙','#8fd6e8',5],['얼루','얼루콘','#b9e6ff',6],['반짝','반짝스타','#c49bff',7],
  ['꽃봉','꽃봉라','#ff8fc2',2],['뭉게','뭉게킹','#e9eef7',5],['모래콩','모래렉스','#e8c072',4],['달토','달토루','#7f8cff',7],
  ['해님이','해님블레이즈','#ffb02e',0],['물결','물결대왕','#2ec4c4',1],['이끼','이끼사우루스','#6f9e3a',2],['무지','무지개볼트','#ff6b6b',3],
- ['갈기콩','갈기대왕','#e8a33d',4],['줄무늬','줄무늬번개','#cfd6e0',3],['꼬물','꼬물대왕','#ff8fa3',1],['방울','방울고래왕','#4aa8ff',5]
+ ['갈기콩','갈기대왕','#e8a33d',4],['줄무늬','줄무늬번개','#cfd6e0',3],['꼬물','꼬물대왕','#ff8fa3',1],['방울','방울고래왕','#4aa8ff',5],
+ ['파도콩','파도대장','#3cc4d8',6],['초원콩','초원대왕','#9bd35a',7]
 ];
 
 /* ---------- 그림 (SVG) ---------- */
@@ -351,22 +415,24 @@ function bestVoice(lang) {
 const VOICES = [['buttery', '부드러운 목소리'], ['airy', '맑은 목소리'], ['glassy', '또랑또랑한 목소리'], ['rounded', '포근한 목소리']];
 // 녹음 파일: audio/index.json 에 이름이 있는 대사는 파일(audio/<id>.mp3)로 재생한다
 // AV: 녹음 묶음의 버전. 올릴 때마다 바뀌어서, 화면과 목소리가 늘 같은 버전끼리 쓰인다
-const AV = '5480b2c9';
-let CLIPS = new Set(), clipsLoaded = false;
-const clipsReady = fetch('audio/index.json?v=' + AV).then(r => r.ok ? r.json() : []).then(a => { CLIPS = new Set(a); clipsLoaded = true; }).catch(() => {});
+const AV = '2adb3946';
+let CLIPS = new Map(), clipsLoaded = false;
+const clipsReady = fetch('audio/index.json?v=' + AV).then(r => r.ok ? r.json() : []).then(a => { CLIPS = new Map(Array.isArray(a) ? a.map(i => [i, 'p-' + i[3]]) : Object.entries(a)); clipsLoaded = true; }).catch(() => {});
 // 녹음 파일은 16개 묶음(audio/p-0.json … p-f.json)으로 받아 둔다
 const PACKS = {}, URLS = {};
-const loadPack = k => PACKS[k] || (PACKS[k] = fetch('audio/p-' + k + '.json?v=' + AV).then(r => r.ok ? r.json() : {}).catch(() => { delete PACKS[k]; return {}; }));
+const loadPack = k => PACKS[k] || (PACKS[k] = fetch('audio/' + k + '.json?v=' + AV).then(r => r.ok ? r.json() : {}).catch(() => { delete PACKS[k]; return {}; }));
 async function clipURL(id) {
   if (URLS[id]) return URLS[id];
-  const p = await loadPack(id[3]);
+  const p = await loadPack(CLIPS.get(id));
   if (!p[id]) throw new Error('missing');
   const b = atob(p[id]), u = new Uint8Array(b.length);
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return URLS[id] = URL.createObjectURL(new Blob([u], {type: 'audio/mpeg'}));
 }
 let preloaded = false;
-const preload = () => { if (preloaded) return; preloaded = true; '0123456789abcdef'.split('').forEach((k, i) => setTimeout(() => loadPack(k), i * 400)); };
+// 처음엔 공통 대사만, 챕터 대사는 그 챕터(또는 지역)에 들어갈 때 받는다
+const preload = () => { if (preloaded) return; preloaded = true; clipsReady.then(() => loadPack('core')); };
+const prefetch = cs => clipsReady.then(() => cs.forEach(c => loadPack(c.id)));
 const hash = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
 const clipId = ([l, t]) => l + '-' + hash(l + '|' + t);
 let player = null, sayTok = 0;
@@ -490,6 +556,7 @@ const V = {
     fish: ['ko', '낚시 시간이야. 선생님이 말한 친구를 찾아서, 콕 눌러서 낚아 봐.']
   },
   peek: n => ['ko', `여기는 아직 구경만 할 수 있어. 숲 모험을 ${KNUM[n]} 개 더 깨면, 여기서도 놀 수 있어!`],
+  moreWords: ['ko', '오늘은 지난번이랑 다른 새 단어도 나올 거야. 잘 들어 봐!'],
   gameDone: ['ko', '게임 끝! 정말 잘했어.'],
   newBest: ['ko', '최고 기록이다! 이준이 정말 대단하다.'],
   goodTry: ['ko', '괜찮아. 이 단어는 다음에 또 같이 해 보자.'],
@@ -527,8 +594,10 @@ const E = {
   up: 'Level up!'
 };
 /* 앱이 말할 수 있는 모든 대사 (녹음 파일 만들 때 씀) */
+// g: 녹음 묶음 이름. 공통 대사는 core, 챕터 대사는 챕터 이름 (그 챕터에 들어갈 때 받는다)
 function allLines() {
-  const out = [], add = ln => out.push(ln);
+  let g = 'core';
+  const out = [], add = ln => out.push([...ln.slice(0, 2), g]);
   V.hello.forEach(add);
   [V.quiz, V.pick, V.pickPic, V.reply, V.again4, V.again5, V.break1, V.break2, V.throw1, V.missSide, V.missShort, V.gotIt, V.rest, V.sayMic, V.sayAuto, V.goodTry, V.sayLoud, V.sayAgain, V.retry, V.order, V.first, V.spell, V.nextWord, V.nextLetter].forEach(add);
   [1, 2, 3, 4, 5].forEach(l => V.placed(l).forEach(add));
@@ -539,23 +608,25 @@ function allLines() {
   PRAISE.forEach(p => add(['en', p]));
   [E.ready, E.done, E.wow, E.up, "Let's go, Ijun!", ...E.count].forEach(t => add(['en', t]));
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(t => add(['en', t]));
+  [1, 2, 3, 4, 5, 6, 7].forEach(n => add(V.peek(n)));
+  add(V.moreWords);
+  [V.world, V.locked, V.soon, V.gameDone, V.newBest, ...Object.values(V.region), ...Object.values(V.gameIntro)].forEach(add);
+  ['Nice catch!', 'Great hit!', 'Home run!', 'Good eye!', 'Strike!', 'Too early!', 'Too late!', 'Time is up!'].forEach(t => add(['en', t]));
   CH.forEach(c => {
+    g = c.id;
     V.open(c, 0).forEach(add); V.open(c, 1).forEach(add);
+    c.items.filter(isWord).forEach(x => { add(['en', G.catchIt(x)]); add(['en', G.hitIt(x)]); add(['en', G.oops(x)]); });
     c.items.forEach(x => {
       add(['en', x.en]);
       if (c.lv <= 3) { add(V.thisIs(x)); add(V.thatIs(x)); add(V.findKo(x)); add(['en', E.intro(c.lv, x)]); add(['en', E.find(x)]); add(['en', E.first(x)]); add(['en', E.spell(x)]); }
       if (c.lv === 4) add(V.meaning(x));
       if (c.lv === 5) { add(['en', x.q]); add(V.asked(x)); add(V.answer(x)); }
       if (c.lv >= 4) x.en.split(' ').forEach(w => add(['en', w]));
+      const sn = sentOf(c, x); if (sn) { add(['en', sn]); sn.split(' ').forEach(w => add(['en', w])); }
     });
   });
-  // 영어 대륙과 미니게임
-  [1, 2, 3, 4, 5, 6, 7].forEach(n => add(V.peek(n)));
-  [V.world, V.locked, V.soon, V.gameDone, V.newBest, ...Object.values(V.region), ...Object.values(V.gameIntro)].forEach(add);
-  ['Nice catch!', 'Great hit!', 'Home run!', 'Good eye!', 'Strike!', 'Too early!', 'Too late!', 'Time is up!'].forEach(t => add(['en', t]));
-  CH.forEach(c => c.items.filter(isWord).forEach(x => { add(['en', G.catchIt(x)]); add(['en', G.hitIt(x)]); add(['en', G.oops(x)]); }));
   const seen = new Set();
-  return out.filter(ln => { const id = clipId(ln); if (seen.has(id)) return false; seen.add(id); return true; }).map(ln => ({id: clipId(ln), lang: ln[0], text: ln[1]}));
+  return out.filter(ln => { const id = clipId(ln); if (seen.has(id)) return false; seen.add(id); return true; }).map(ln => ({id: clipId(ln), lang: ln[0], text: ln[1], g: ln[2]}));
 }
 window.ALL_LINES = allLines;
 
@@ -680,6 +751,34 @@ function unlocked(c, i = CH.indexOf(c)) {
   const main = r.ch.map(byId).filter(x => !x.extra), k = main.indexOf(c);
   return k <= 0 || done(main[k - 1]) > 0;
 }
+/* ---------- 한 판에 나올 단어 ---------- */
+// 배운 단어: S.seen[챕터] = [영어, ...]. 예전 기록(단어 3~4개 시절)은 앞의 단어들을 배운 것으로 옮긴다
+const OLDN = {c1: 3, c2: 3, c3: 3, c5: 3};
+function seenOf(c) {
+  S.seen = S.seen || {};
+  if (!S.seen[c.id] && S.ch[c.id] && S.ch[c.id].done) S.seen[c.id] = c.items.slice(0, OLDN[c.id] || 4).map(x => x.en);
+  return S.seen[c.id] || [];
+}
+const stageOf = c => Math.min(3, ((S.ch[c.id] && S.ch[c.id].done) || 0) + 1);
+// 한 판에 새 단어 4개(문장은 3개) + 배운 단어가 있으면 자주 틀린 것 하나를 복습으로 섞는다
+function runWords(c) {
+  const n = c.lv >= 4 ? 3 : 4;
+  if (c.items.length <= n) return shuffle(c.items.slice());
+  const seen = seenOf(c), fresh = shuffle(c.items.filter(x => !seen.includes(x.en))), old = c.items.filter(x => seen.includes(x.en));
+  const weak = shuffle(old).sort((a, b) => (S.help[b.en] || 0) - (S.help[a.en] || 0));
+  let out = fresh.length ? [...fresh.slice(0, n), ...weak.slice(0, 1)] : weak.slice(0, 1).concat(shuffle(old.slice()).filter(x => x !== weak[0]));
+  if (out.length < n) out = out.concat(shuffle(c.items.filter(x => !out.includes(x))));
+  return shuffle(out.slice(0, fresh.length && old.length ? n + 1 : n));
+}
+// 단어 챕터에서 두 번째 판부터 나오는 쉬운 문장
+const PLURAL = ['grapes', 'jeans', 'milk', 'juice', 'ice', 'corn'], NOSENT = ['jog', 'hot', 'nap', 'swim', 'ten', 'dot', 'tap'];
+function sentOf(c, x) {
+  if (c.lv < 2 || c.lv > 3 || !isWord(x) || NOSENT.includes(x.en)) return null;
+  if (x.c) return `It is ${x.en}.`;
+  if (c.id === 'c11') return `I see ${x.en} star${x.en === 'one' ? '' : 's'}.`;
+  if (PLURAL.includes(x.en)) return `I see ${x.en}.`;
+  return `I see ${/^[aeiou]/.test(x.en) ? 'an' : 'a'} ${x.en}.`;
+}
 function nextCh() { return CH.find(c => !c.extra && c.lv >= S.level && !done(c)) || CH.find(c => !done(c) && unlocked(c)) || CH.find(c => !done(c)) || CH[0]; }
 function showMap() { showWorld(); }
 
@@ -688,15 +787,18 @@ let L = null;
 function startLesson(c) {
   shut();
   screen = 'lesson';
-  const it = c.items;
+  prefetch([c]);
+  const it = runWords(c), stage = stageOf(c);
   const s = [() => opening(c)];
   it.forEach(x => s.push(() => intro(c, x)));
   shuffle(it).forEach((x, i) => s.push(() => choose(c, x, i === 0)));
   s.push(() => game(c));
   it.forEach((x, i) => s.push(() => speak(c, x, i === 0)));
   shuffle(it).slice(0, 2).forEach(x => s.push(() => build(c, x)));
+  // 두 번째 판부터: 배운 단어로 쉬운 문장 만들기
+  if (stage >= 2) { const x = shuffle(it).find(y => sentOf(c, y)); if (x) s.push(() => build({lv: 4}, {en: sentOf(c, x), ko: x.ko, pic: x.pic, c: x.c})); }
   s.push(() => finish(c));
-  L = {c, s, i: -1, wrong: 0, miss: {}};
+  L = {c, s, i: -1, wrong: 0, miss: {}, words: it, stage};
   frame(0);
   $('#scene').classList.add('bg-' + regionOf(c).id);
   next();
@@ -715,7 +817,7 @@ const praise = async () => { fb(pick(['최고야!', '정답!', '멋져!', '잘�
 function opening(c) {
   const i = CH.indexOf(c), st = S.mons[c.id] || 0;
   scene(`<div><div class="wob" style="width:min(240px,55vw);margin:auto">${monSVG(i, st)}</div><p class="word" style="font-family:Jua">${esc(c.t)}</p></div>`);
-  say(V.open(c, st));
+  say(seenOf(c).length && seenOf(c).length < c.items.length ? [...V.open(c, st), V.moreWords] : V.open(c, st));
   nextBtn('준비됐어요!');
 }
 function intro(c, x) {
@@ -729,7 +831,7 @@ function intro(c, x) {
 }
 function choose(c, x, first) {
   const lv = c.lv;
-  const opts = shuffle([x, ...shuffle(c.items.filter(o => o !== x)).slice(0, 2)]);
+  const opts = shuffle([x, ...shuffle(c.items.filter(o => o !== x && o.en !== x.en)).slice(0, L && L.stage >= 3 ? 3 : 2)]);
   const text = lv === 5;
   scene(`<div><div style="width:min(200px,45vw);margin:auto">${MORI}</div>${lv === 5 ? `<p class="word" style="font-size:34px">${esc(x.q)}</p>` : '<p class="word">?</p>'}</div>`);
   act(opts.map((o, i) => `<button class="opt${text ? ' t' : ''}" data-i="${i}">${text ? esc(o.en) : picHTML(o)}</button>`).join(''));
@@ -873,6 +975,7 @@ async function finish(c) {
   const stars = L.wrong <= 1 ? 3 : L.wrong <= 3 ? 2 : 1;
   const prev = S.ch[c.id] || {done: 0, stars: 0};
   S.ch[c.id] = {done: prev.done + 1, stars: Math.max(prev.stars, stars), at: today()};
+  S.seen[c.id] = [...new Set([...seenOf(c), ...L.words.map(x => x.en)])];
   for (const [w, n] of Object.entries(L.miss)) S.help[w] = (S.help[w] || 0) + n;
   S.log.unshift({d: today(), id: c.id, stars, miss: Object.keys(L.miss)}); S.log = S.log.slice(0, 60);
   const before = S.mons[c.id] || 0;
@@ -902,8 +1005,8 @@ async function finish(c) {
 const REG = [
  {id:'forest', name:'알파벳 숲', icon:'🌲', sub:'알파벳과 첫소리', ch:['c1','c2','c3','c4','c5','c6','c7'], game:'throw', x:20, y:32},
  {id:'town', name:'모리 마을', icon:'🏡', sub:'과일 가게와 말하기', ch:['c10','c12','c13','c14','c15','c16'], game:'throw', x:44, y:70},
- {id:'safari', name:'사파리 초원', icon:'🦁', sub:'커다란 동물 친구들', ch:['c9','s1','s2'], game:'bat', x:56, y:24},
- {id:'sea', name:'바다 마을', icon:'🐳', sub:'바다 생물, 색깔, 숫자', ch:['c8','c11','o1','o2'], game:'fish', x:80, y:58}
+ {id:'safari', name:'사파리 초원', icon:'🦁', sub:'커다란 동물 친구들', ch:['c9','s1','s2','s3'], game:'bat', x:56, y:24},
+ {id:'sea', name:'바다 마을', icon:'🐳', sub:'바다 생물, 색깔, 숫자', ch:['c8','c11','o1','o2','o3'], game:'fish', x:80, y:58}
 ];
 const SOON = [{icon:'✈️', name:'세계 여행 항구', x:86, y:18}, {icon:'🚀', name:'우주 정거장', x:14, y:78}, {icon:'🌋', name:'용암 동굴', x:68, y:88}];
 const GAMES = {throw: {name:'몬스터 공 던지기', icon:'⚾'}, bat: {name:'홈런 야구', icon:'🏏'}, fish: {name:'바다 낚시', icon:'🎣'}};
@@ -918,7 +1021,8 @@ const regDone = r => r.ch.filter(id => done(byId(id))).length;
 const isWord = x => !/\s/.test(x.en) && !x.q;
 function poolFor(r, only) {
   const seen = new Set(), out = [];
-  const add = c => c.items.filter(isWord).forEach(x => { if (!seen.has(x.en)) { seen.add(x.en); out.push(x); } });
+  const add = c => { const sn = seenOf(c), xs = c.items.filter(isWord), mine = xs.filter(x => sn.includes(x.en));
+    (mine.length ? mine : xs.slice(0, 4)).forEach(x => { if (!seen.has(x.en)) { seen.add(x.en); out.push(x); } }); };
   const chs = only ? [only] : r.ch.map(byId).filter(c => unlocked(c));
   chs.forEach(add);
   for (const id of r.ch) { if (out.length >= 4) break; add(byId(id)); }
@@ -962,6 +1066,7 @@ function showWorld() {
 function showRegion(r) {
   shut(); stopListen(); screen = 'region';
   const chs = r.ch.map(byId), g = GAMES[r.game];
+  prefetch(chs.filter(c => unlocked(c)));
   const walkers = chs.map(c => ({c, i: CH.indexOf(c), st: S.mons[c.id] || 0}));
   app.innerHTML = `<button class="go back" id="back">← 대륙 지도</button>
    <section class="field bg-${r.id}"><h1>${r.icon} ${esc(r.name)}</h1><p>${esc(r.sub)}</p>
@@ -972,7 +1077,7 @@ function showRegion(r) {
    <div class="lvl"><h2>📜 이 지역의 모험</h2><div class="nodes">` +
      chs.map(c => { const i = CH.indexOf(c), ok = unlocked(c), st = S.ch[c.id];
        return `<button class="node${ok ? '' : ' lock'}" data-i="${i}" ${ok ? '' : 'disabled'}>${monSVG(i, S.mons[c.id] || 0)}
-         <span>${esc(c.t)}<small>${st ? '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars) : ok ? '새 모험' : '잠겨 있어요'}</small></span></button>`; }).join('') + `</div></div>`;
+         <span>${esc(c.t)}<small>${st ? '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars) + ` · 단어 ${seenOf(c).length}/${c.items.length}` : ok ? `새 모험 · 단어 ${c.items.length}개` : '잠겨 있어요'}</small></span></button>`; }).join('') + `</div></div>`;
   $('#back').onclick = showWorld;
   const left = regPlay(r) ? 0 : needLeft(r);
   $('#play').onclick = () => { if (!left) return arena(r); const b = $('#play'); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); say([V.peek(left)]); };
@@ -1003,9 +1108,10 @@ function arena(r) {
 }
 // 수업 중 쉬는 시간: 그 지역 게임을, 이번 챕터 단어로
 function game(c) {
-  const r = regionOf(c), only = c.items.filter(isWord).length >= 3 ? c : null;
+  const r = regionOf(c), seen = seenOf(c);
+  const mine = [...new Set([...L.words, ...c.items.filter(x => seen.includes(x.en))])].filter(isWord);
   $('#scene').classList.add('tall');
-  runGame(r.game, poolFor(r, only), {goal: 4}).then(async res => {
+  runGame(r.game, mine.length >= 3 ? mine : poolFor(r), {goal: 4}).then(async res => {
     if (!res) return;
     $('#scene').classList.remove('tall');
     await say([V.break2]); next();
@@ -1282,8 +1388,8 @@ function showParent() {
    <div class="row"><label for="vSel">영어 목소리 (Claude)</label><select id="vSel" ${T ? '' : 'disabled'}>${VOICES.map(([v, n]) => `<option value="${v}" ${(S.voice || 'buttery') === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
    <label for="kSel">한국어 목소리</label><select id="kSel"><option value="device" ${S.koVoice !== 'claude' ? 'selected' : ''}>패드 음성${hasKo ? '' : ' (없음)'}</option><option value="claude" ${S.koVoice === 'claude' ? 'selected' : ''} ${T ? '' : 'disabled'}>Claude 음성</option></select>
    <button id="vTry">들어 보기</button><button id="vChk">목소리 점검</button></div><p id="vRes" style="font-size:16px"></p></div>
-  <div class="sheet"><h2>챕터별 기록</h2><div class="scroll"><table><tr><th>챕터</th><th>레벨</th><th>횟수</th><th>최고 별</th><th>마지막</th></tr>
-   ${CH.map(c => { const s = S.ch[c.id]; return `<tr><td>${esc(c.t)}</td><td>${c.lv}</td><td>${s ? s.done : 0}</td><td>${s ? '★'.repeat(s.stars) : '-'}</td><td>${s ? esc(s.at) : '-'}</td></tr>`; }).join('')}</table></div></div>
+  <div class="sheet"><h2>챕터별 기록</h2><div class="scroll"><table><tr><th>챕터</th><th>레벨</th><th>횟수</th><th>최고 별</th><th>배운 단어</th><th>마지막</th></tr>
+   ${CH.map(c => { const s = S.ch[c.id]; return `<tr><td>${esc(c.t)}</td><td>${c.lv}</td><td>${s ? s.done : 0}</td><td>${s ? '★'.repeat(s.stars) : '-'}</td><td>${seenOf(c).length}/${c.items.length}</td><td>${s ? esc(s.at) : '-'}</td></tr>`; }).join('')}</table></div></div>
   <div class="sheet"><h2>도움을 자주 받은 표현</h2><p>${top.length ? top.map(([w, n]) => `<b>${esc(w)}</b> ${n}번`).join(' · ') : '아직 없어요.'}</p></div>
   <div class="sheet"><h2>설정</h2>
    <div class="row"><label for="lvSel">레벨 직접 정하기</label><select id="lvSel">${LV.map((n, i) => `<option value="${i + 1}" ${S.level === i + 1 ? 'selected' : ''}>레벨 ${i + 1} · ${n}</option>`).join('')}</select>
@@ -1298,8 +1404,10 @@ function showParent() {
     const r = $('#vRes'); r.textContent = '점검하는 중이에요…';
     await within(clipsReady, 8000);
     const ids = allLines().map(l => l.id), packs = {};
-    await Promise.all('0123456789abcdef'.split('').map(async k => { packs[k] = await loadPack(k); }));
-    const noList = ids.filter(i => !CLIPS.has(i)), noFile = ids.filter(i => CLIPS.has(i) && !(packs[i[3]] || {})[i]);
+    // 공통 묶음과 이미 받은 묶음만 살핀다 (전부 받으면 데이터가 많이 든다)
+    await loadPack('core');
+    for (const k of Object.keys(PACKS)) packs[k] = await PACKS[k];
+    const noList = ids.filter(i => !CLIPS.has(i)), noFile = ids.filter(i => CLIPS.has(i) && packs[CLIPS.get(i)] && !packs[CLIPS.get(i)][i]);
     r.innerHTML = noList.length + noFile.length === 0 ? `✅ 대사 ${ids.length}개가 모두 녹음 목소리로 준비됐어요. (버전 ${AV})`
       : `⚠️ 대사 ${ids.length}개 중 ${noList.length + noFile.length}개가 패드 목소리로 나와요. 앱을 완전히 껐다 켠 뒤 다시 점검해 주세요. (버전 ${AV})`;
   };
